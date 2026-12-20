@@ -1,0 +1,55 @@
+/* appgeode.com: the studio page and each app's page, privacy policy and support page. Stone+ colors (Wrenstitch docs/tasarim-sistemi/02). */
+:root {
+  color-scheme: light dark;
+  --paper: #F2F0EB;
+  --surface: #E7E4DE;
+  --ink: #161616;
+  --secondary: #5C5953;
+  --rule: #D6D2CA;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #191917;
+    --surface: #2C2B28;
+    --ink: #F2F0EB;
+    --secondary: #A39F97;
+    --rule: #3A3935;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 48px 24px 72px; }
+header.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 40px; }
+header.brand img { width: 48px; height: 48px; border-radius: 11px; }
+header.brand a { color: inherit; text-decoration: none; font: 600 22px/1.2 ui-serif, "New York", Georgia, serif; }
+h1 { font: 600 40px/1.15 ui-serif, "New York", Georgia, serif; margin: 0 0 8px; }
+h2 { font: 600 24px/1.3 ui-serif, "New York", Georgia, serif; margin: 44px 0 8px; }
+h3 { font-size: 18px; margin: 28px 0 4px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+a { color: inherit; text-underline-offset: 3px; }
+.lead { font-size: 20px; }
+.meta { color: var(--secondary); font-size: 16px; }
+.summary { background: var(--surface); border-radius: 14px; padding: 20px 24px; margin: 28px 0; }
+.summary ul { margin: 0; }
+.button {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600;
+}
+details { border-top: 1px solid var(--rule); padding: 14px 0; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 10px 0 0; }
+footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--secondary); font-size: 15px; }
+footer nav { display: flex; gap: 20px; margin-bottom: 8px; }
+a.app { display: flex; align-items: center; gap: 16px; padding: 16px; margin: 0 -16px; border-radius: 14px; text-decoration: none; }
+a.app:hover { background: var(--surface); }
+a.app img { width: 64px; height: 64px; border-radius: 14px; }
+a.app .meta { font-size: 16px; }
