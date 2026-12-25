@@ -1,0 +1,56 @@
+---
+import base from '../styles/base.css?raw';
+interface Props {
+  title: string;
+  description: string;
+  themeColor: string;
+  /** File name in public/share, without the extension. */
+  share?: string;
+  lang?: string;
+  bodyClass?: string;
+  bodyStyle?: string | Record<string, string>;
+  storeId?: string;
+  skipTo?: string;
+  skipText?: string;
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
+  /** Style sheets after base.css, in this order. */
+  styles?: string[];
+}
+const { title, description, themeColor, share = 'appgeode', lang = 'en', bodyClass, bodyStyle, storeId, skipTo = '#main', skipText = 'Skip to content', schema, noindex, styles = [] } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(`/share/${share}.jpg`, Astro.site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {storeId && <meta name="apple-itunes-app" content={`app-id=${storeId}`} />}
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/rethink-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:site_name" content="AppGeode" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
+    <style is:inline set:html={[base, ...styles].join('')} />
+    <slot name="head" />
+  </head>
+  <body id="top" class={bodyClass} style={bodyStyle}>
+    <a class="skip" href={skipTo}>{skipText}</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,7 @@
+---
+import type { App } from '../../data/types';
+import Img from '../Img.astro';
+interface Props { app: App }
+const ways = Astro.props.app.ways!;
+---
+<section class="ways sb"><h2>{ways.heading}</h2><div class="row" tabindex="0" role="group" aria-label={ways.heading}>{ways.items.map((w) => <div><Img name={w.image} alt={w.alt} /><h3>{w.label}</h3></div>)}</div></section>

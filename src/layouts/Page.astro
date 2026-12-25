@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+import css from '../styles/page.css?raw';
+import Nav from '../components/Nav.astro';
+import { studio } from '../data/studio';
+interface Props { title: string; description: string; dark?: boolean; lang?: string; noindex?: boolean; share?: string }
+const { dark, ...meta } = Astro.props;
+---
+<Base {...meta} themeColor={dark ? '#111422' : '#EFE7D6'} bodyClass="pg" styles={[css]}>
+  <header class="bar" style={`color:${dark ? '#F6F4EF' : '#12172A'}`}><a class="logo" href="/" aria-label="AppGeode, home"><img style="opacity:1" src={`/img/logo-${dark ? 'dark' : 'light'}.svg`} alt="" /></a><Nav label="Main" /></header>
+  <main id="main"><slot /></main>
+  <footer class="fin"><Nav label="Footer"><a href={`mailto:${studio.email}`}>{studio.email}</a></Nav><span>© {studio.year} AppGeode</span></footer>
+</Base>

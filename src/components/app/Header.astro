@@ -1,0 +1,8 @@
+---
+import type { App } from '../../data/types';
+import Nav from '../Nav.astro';
+import GetButton from '../GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<header class="bar"><a class="logo" href="/" aria-label="AppGeode, home"><img class="d" style="opacity:1" src={`/img/logo-${app.logo}.svg`} alt="" /></a><Nav label="Main"><GetButton app={app} /></Nav></header>

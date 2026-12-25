@@ -1,0 +1,5 @@
+---
+interface Props { name: 'day' | 'night'; alt?: string; priority?: boolean }
+const { name, alt = '', priority } = Astro.props;
+---
+<picture><source media="(max-aspect-ratio:4/5)" srcset={`/img/${name}-m-800.webp 800w,/img/${name}-m-1040.webp 1040w`} sizes="100vw" /><img src={`/img/${name}-1720.webp`} srcset={`/img/${name}-1720.webp 1720w,/img/${name}-2540.webp 2540w`} sizes="max(100vw,215vh)" width="2540" height="1181" alt={alt} fetchpriority={priority ? 'high' : undefined} /></picture>

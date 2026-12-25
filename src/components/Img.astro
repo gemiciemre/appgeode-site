@@ -1,0 +1,6 @@
+---
+import { size } from '../lib/image';
+interface Props { name: string; alt?: string; class?: string; lazy?: boolean; [attr: string]: unknown }
+const { name, alt = '', lazy = true, ...rest } = Astro.props;
+---
+<img src={`/img/${name}.webp`} {...size(name)} alt={alt} loading={lazy ? 'lazy' : undefined} decoding={lazy ? 'async' : undefined} {...rest} />

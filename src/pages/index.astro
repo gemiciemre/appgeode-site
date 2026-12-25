@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import css from '../styles/home.css?raw';
+import Nav from '../components/Nav.astro';
+import Scene from '../components/Scene.astro';
+import Leaves from '../components/Leaves.astro';
+import HomeApp from '../components/HomeApp.astro';
+import { apps, countWord, joinNames } from '../data/apps';
+import { studio } from '../data/studio';
+import script from '../scripts/home.js?raw';
+const links = joinNames(apps.map((a) => `<a href="#${a.slug}">${a.name}</a>`));
+const schema = { '@type': 'Organization', name: 'AppGeode', url: 'https://appgeode.com/', logo: 'https://appgeode.com/apple-touch-icon.png', email: studio.email };
+---
+<Base title="AppGeode, a one-person app studio" description={`AppGeode is a one-person app studio, and the maker of ${joinNames(apps.map((a) => a.name))}.`} themeColor="#E3D6C1" bodyStyle="background:#E3D6C1" skipTo="#apps" skipText="Skip to the apps" schema={schema} styles={[css]}>
+  <script is:inline slot="head">document.documentElement.classList.add('js')</script>
+  <header class="bar"><a class="logo" href="#top" aria-label="AppGeode, home"><img class="l" src="/img/logo-light.svg" alt="" /><img class="d" src="/img/logo-dark.svg" alt="" /></a><Nav label="Main" /></header>
+  <main>
+    <div class="sky"><div class="pin">
+      <Scene name="day" alt="The AppGeode symbol mounted on a sunlit wall" priority /><Leaves />
+      <div class="night"><Scene name="night" /></div><div class="fade"></div>
+      <div class="line a"><h1 class="big">A one-person app studio.</h1><p class="side">The maker of<br /><Fragment set:html={links} />.</p></div>
+      <div class="line b"><p class="big">When an idea sticks,<br />it becomes an app.</p></div>
+    </div></div>
+    <section class="apps" id="apps"><h2>{countWord} so far. <span>They have nothing in common except who made them.</span></h2>{apps.map((app) => <HomeApp app={app} />)}</section>
+    <div class="dawn"><div class="shade" aria-hidden="true"><Leaves /></div>
+      <section class="studio"><h2>The person who designs the app also writes the code and answers your email.</h2><div><p>There is no theme. So far it has been stockrooms, reading notes and embroidery, and the next one could be about something else entirely.</p><p>Every app gets its own name and its own look. All of them are free to download, with Pro there if you need more.</p><a class="link" href="/about/">About the studio</a></div></section>
+      <footer role="contentinfo"><a class="mail" href={`mailto:${studio.email}`}>{studio.email}</a><div class="end"><Nav label="Footer"><a href="/support/#privacy">Privacy</a></Nav><span>© {studio.year} AppGeode</span></div></footer>
+    </div>
+  </main>
+  <script is:inline set:html={script} />
+</Base>

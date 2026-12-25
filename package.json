@@ -1,0 +1,13 @@
+{
+  "name": "appgeode-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview", "share": "node tools/share.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

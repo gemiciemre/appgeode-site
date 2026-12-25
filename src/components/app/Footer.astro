@@ -1,0 +1,11 @@
+---
+import type { App } from '../../data/types';
+import { apps } from '../../data/apps';
+import { studio } from '../../data/studio';
+import Nav from '../Nav.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+const devices = app.devices.length > 1 ? ', iPhone and iPad' : ' and iPhone';
+const note = `${app.trademark ? `${app.trademark} ` : ''}Apple, the Apple logo${devices} are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.`;
+---
+<footer class="end"><div class="also"><div><a class="link" href={app.support.help}>{app.name} support</a><a class="link" href={app.support.privacy}>Privacy</a><a class="link" href={app.support.terms}>Terms of use</a></div><div><span>Also by AppGeode</span>{apps.filter((a) => a !== app).map((a) => <a class="o" href={`/${a.slug}/`}><img src={`/img/${a.icon}.webp`} width="44" height="44" alt="" />{a.name}</a>)}</div></div><p class="note">{note}</p><div class="fin"><Nav label="Footer"><a href={`mailto:${studio.email}`}>{studio.email}</a></Nav><span>© {studio.year} AppGeode</span></div></footer>

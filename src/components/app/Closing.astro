@@ -1,0 +1,8 @@
+---
+import type { App } from '../../data/types';
+import Img from '../Img.astro';
+import GetButton from '../GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<section class={`close ${app.key}`}><h2 set:html={app.closing.heading} /><GetButton app={app} /><p>{app.closing.note}</p><Img name={app.closing.image} /></section>

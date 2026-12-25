@@ -1,0 +1,7 @@
+---
+import type { App } from '../data/types';
+import { storeUrl } from '../data/apps';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<a class="btn" href={storeUrl(app)}>Get {app.name}</a>

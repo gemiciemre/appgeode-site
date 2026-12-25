@@ -1,0 +1,7 @@
+---
+import type { App } from '../../data/types';
+import GetButton from '../GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<section class={`plan sb ${app.key}`}><div class="pc"><h2>Free</h2><ul>{app.free.map((x) => <li>{x}</li>)}</ul><GetButton app={app} /></div><div class="pc pro"><h2>Pro</h2><ul>{app.pro.map((x) => <li>{x}</li>)}</ul><p>{app.trial} The App Store shows the price in your currency.</p></div></section>

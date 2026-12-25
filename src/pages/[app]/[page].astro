@@ -1,0 +1,22 @@
+---
+import Page from '../../layouts/Page.astro';
+import { apps } from '../../data/apps';
+import { documents, sprigLegalDate } from '../../data/studio';
+
+const texts = import.meta.glob('../../legal/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export function getStaticPaths() {
+  return documents.map((doc) => ({ params: { app: doc.app, page: doc.page }, props: { doc } }));
+}
+const { doc } = Astro.props;
+const app = apps.find((a) => a.slug === doc.app)!;
+const text = texts[`../../legal/${doc.app}-${doc.page}.html`];
+if (!text) throw new Error(`src/legal/${doc.app}-${doc.page}.html is missing`);
+if (text.includes('{date}') && !sprigLegalDate && process.env.CI) throw new Error('Set sprigLegalDate in src/data/studio.ts to the day the site goes live');
+const day = sprigLegalDate ? new Date(`${sprigLegalDate}T12:00:00`) : new Date();
+const html = text.replace('{date}', day.toLocaleDateString(doc.lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+const siblings = documents.filter((d) => d.app === doc.app);
+---
+<Page title={doc.title} description={doc.description} lang={doc.lang} share={app.slug}>
+  <div class="doc"><aside><a class="n" style="text-decoration:none" href={`/${app.slug}/`}><img src={`/img/${app.icon}.webp`} width="52" height="52" alt="" />{app.name}</a><nav aria-label={app.name}>{siblings.map((d) => <a href={`/${d.app}/${d.page}/`} aria-current={d === doc ? 'page' : undefined}>{d.label}</a>)}<a href={app.support.terms}>Terms of use</a></nav></aside><article class="tx" set:html={html} /></div>
+</Page>

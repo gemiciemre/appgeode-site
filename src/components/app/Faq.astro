@@ -1,0 +1,6 @@
+---
+import type { App } from '../../data/types';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<section class={`faq sb ${app.key}`}><h2>Good to know.</h2><div>{app.faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}<a class="link" href={app.support.help}>More answers</a></div></section>

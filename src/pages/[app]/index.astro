@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import css from '../../styles/app.css?raw';
+import inventallyCss from '../../styles/inventally.css?raw';
+import Header from '../../components/app/Header.astro';
+import Hero from '../../components/app/Hero.astro';
+import TryIt from '../../components/app/TryIt.astro';
+import Story from '../../components/app/Story.astro';
+import Ways from '../../components/app/Ways.astro';
+import Plans from '../../components/app/Plans.astro';
+import Faq from '../../components/app/Faq.astro';
+import Closing from '../../components/app/Closing.astro';
+import Footer from '../../components/app/Footer.astro';
+import Scanner from '../../components/inventally/Scanner.astro';
+import Dashboard from '../../components/inventally/Dashboard.astro';
+import appScript from '../../scripts/app.js?raw';
+import inventallyScript from '../../scripts/inventally.js?raw';
+import { apps, storeUrl } from '../../data/apps';
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+}
+const { app } = Astro.props;
+// An app can replace the standard story and gallery with sections of its own.
+const custom = app.slug === 'inventally' ? { Story: Scanner, Ways: Dashboard, css: inventallyCss, script: inventallyScript } : undefined;
+const StoryPart = custom?.Story ?? Story;
+const WaysPart = custom?.Ways ?? Ways;
+const schema = {
+  '@type': 'MobileApplication',
+  name: app.name,
+  description: app.description,
+  url: `https://appgeode.com/${app.slug}/`,
+  installUrl: storeUrl(app),
+  operatingSystem: app.devices.length > 1 ? 'iOS, iPadOS' : 'iOS',
+  author: { '@type': 'Organization', name: 'AppGeode', url: 'https://appgeode.com/' },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+<Base title={`${app.name} by AppGeode`} description={app.description} themeColor={app.themeColor} storeId={app.storeId} bodyClass="app-page" bodyStyle={app.theme} share={app.slug} schema={schema} styles={[css, custom?.css ?? '']}>
+  <Header app={app} />
+  <main id="main"><Hero app={app} />{app.tryIt.first && <TryIt app={app} />}<StoryPart app={app} />{!app.tryIt.first && <TryIt app={app} />}<WaysPart app={app} /><Plans app={app} /><Faq app={app} /><Closing app={app} /></main>
+  <Footer app={app} />
+  <script is:inline set:html={appScript + (custom?.script ?? '')} />
+</Base>

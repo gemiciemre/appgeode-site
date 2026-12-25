@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import { apps, joinNames } from '../data/apps';
+import { studio } from '../data/studio';
+const links = (s: (typeof apps)[number]['support']) => [['Help', s.help], ['Privacy', s.privacy], ['Terms', s.terms]];
+---
+<Page title="Support · AppGeode" description={`Help, privacy and terms for ${joinNames(apps.map((a) => a.name))}.`}>
+  <section class="sup"><h1>Which app do you need help with?</h1><p>The help pages answer most questions. If yours is not there, write, and say which iPhone and iOS version you use.</p></section>
+  <section class="list" id="privacy" aria-label="Apps">
+    {apps.map(({ name, icon, support }) => <div class="who"><div class="n"><img src={`/img/${icon}.webp`} width="68" height="68" alt="" />{name}</div><div class="ad"><a class="link" href={`mailto:${support.email}?subject=${name}%20support`}>{support.email}</a></div><div class="ls">{links(support).map(([label, href]) => <a class="link" href={href} aria-label={`${name}: ${label}`}>{label}</a>)}</div></div>)}
+    <div class="who"><div class="n">Something else</div><div class="ad"><a class="link" href={`mailto:${studio.email}`}>{studio.email}</a></div><div class="ls"></div></div>
+  </section>
+</Page>

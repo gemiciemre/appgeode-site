@@ -1,0 +1,8 @@
+---
+import type { App } from '../data/types';
+import Img from './Img.astro';
+import GetButton from './GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<article class={`app ${app.key}`} id={app.slug}><div class="meta"><img class="icon" src={`/img/${app.icon}.webp`} alt="" width="84" height="84" /><h3>{app.name}</h3><p>{app.home.text}</p><div class="go"><GetButton app={app} /><a class="link" href={`/${app.slug}/`}>About {app.name}</a></div></div><div class="stage"><Img class="one" name={app.home.big.image} alt={app.home.big.alt} /><Img class="two" name={app.home.small.image} alt={app.home.small.alt} data-p /></div></article>

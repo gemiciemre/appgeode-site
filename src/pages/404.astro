@@ -1,0 +1,11 @@
+---
+import Page from '../layouts/Page.astro';
+import { apps } from '../data/apps';
+---
+<Page title="Page not found · AppGeode" description="This page does not exist." noindex>
+  <section class="sup"><h1>Nothing at this address.</h1><p>The link may be old, or mistyped. One of these is probably what you were after.</p></section>
+  <section class="list" aria-label="Apps">
+    {apps.map(({ slug, name, icon, support }) => <div class="who"><div class="n"><img src={`/img/${icon}.webp`} width="68" height="68" alt="" />{name}</div><div class="ad"><a class="link" href={`/${slug}/`}>About {name}</a></div><div class="ls"><a class="link" href={support.help} aria-label={`${name}: Help`}>Help</a><a class="link" href={support.privacy} aria-label={`${name}: Privacy`}>Privacy</a></div></div>)}
+    <div class="who"><div class="n">AppGeode</div><div class="ad"><a class="link" href="/">Home page</a></div><div class="ls"></div></div>
+  </section>
+</Page>
