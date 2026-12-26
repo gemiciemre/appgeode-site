@@ -1,0 +1,15 @@
+---
+import css from '../styles/geode.css?raw';
+import script from '../scripts/geode.js?raw';
+---
+{/* The stone opens with the scroll. Without WebGL 2, scripts or motion, the picture of the open stone stands in. */}
+<style is:inline set:html={css} />
+<section class="geode" data-geode>
+  <div class="pin">
+    <div class="say"><p>From the outside, a geode is a plain stone.</p><h2>Why a geode.</h2></div>
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="/img/geode/open-tall.webp" width="1200" height="1500" /><img src="/img/geode/open-wide.webp" width="2560" height="1440" alt="A plain grey stone, split open to show orange and magenta crystals inside" loading="lazy" decoding="async" /></picture>
+    <canvas role="img" aria-label="A plain grey stone that opens to show orange and magenta crystals inside"></canvas>
+  </div>
+</section>
+<div class="after"><p class="see">You have to open it to see the color.</p><p>Write to me about any of the apps, or about anything else. The address below reaches me directly.</p></div>
+<script is:inline set:html={script} />
