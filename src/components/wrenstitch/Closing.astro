@@ -1,0 +1,9 @@
+---
+import type { App } from '../../data/types';
+import Img from '../Img.astro';
+import GetButton from '../GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+const pieces = [['bookmark', 'A bookmark'], ['card', 'A card'], ['hoopart', 'A hoop'], ['ornament', 'An ornament'], ['coaster', 'A coaster'], ['sampler', 'A sampler']];
+---
+<section class="close wre"><h2><picture><source media="(max-width:860px)" srcset="/img/wre-first-900.webp" width="1080" height="666" /><Img name={app.closing.image} alt={app.closing.heading} /></picture></h2><GetButton app={app} /><p>{app.closing.note}</p><ul class="wall" tabindex="0" aria-label="Six things to stitch">{pieces.map(([name, label]) => <li><Img name={`wre-w-${name}`} phone="66vw" /><span>{label}</span></li>)}</ul></section>

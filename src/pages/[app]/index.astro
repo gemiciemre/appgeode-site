@@ -1,7 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import css from '../../styles/app.css?raw';
+import gaugeCss from '../../styles/gauge.css?raw';
 import inventallyCss from '../../styles/inventally.css?raw';
+import wrenstitchCss from '../../styles/wrenstitch.css?raw';
+import sprigCss from '../../styles/sprig.css?raw';
 import Header from '../../components/app/Header.astro';
 import Hero from '../../components/app/Hero.astro';
 import TryIt from '../../components/app/TryIt.astro';
@@ -11,20 +14,34 @@ import Plans from '../../components/app/Plans.astro';
 import Faq from '../../components/app/Faq.astro';
 import Closing from '../../components/app/Closing.astro';
 import Footer from '../../components/app/Footer.astro';
-import Scanner from '../../components/inventally/Scanner.astro';
-import Dashboard from '../../components/inventally/Dashboard.astro';
+import Sky from '../../components/inventally/Sky.astro';
+import Count from '../../components/inventally/Count.astro';
+import Glance from '../../components/inventally/Glance.astro';
+import InvPlans from '../../components/inventally/Plans.astro';
+import InvClosing from '../../components/inventally/Closing.astro';
+import WrenClosing from '../../components/wrenstitch/Closing.astro';
 import appScript from '../../scripts/app.js?raw';
 import inventallyScript from '../../scripts/inventally.js?raw';
+import plantScript from '../../scripts/plant.js?raw';
+import sprigScript from '../../scripts/sprig.js?raw';
 import { apps, storeUrl } from '../../data/apps';
 
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
-// An app can replace the standard story and gallery with sections of its own.
-const custom = app.slug === 'inventally' ? { Story: Scanner, Ways: Dashboard, css: inventallyCss, script: inventallyScript } : undefined;
-const StoryPart = custom?.Story ?? Story;
-const WaysPart = custom?.Ways ?? Ways;
+// An app can add styles and a script, and replace any standard section with one of its own.
+type Section = typeof Story;
+const custom: { css?: string; script?: string; font?: string; Hero?: Section; TryIt?: Section; Ways?: Section; Plans?: Section; Closing?: Section } = {
+  inventally: { css: gaugeCss + inventallyCss, script: inventallyScript, font: 'geist-latin', Hero: Sky, TryIt: Count, Ways: Glance as Section, Plans: InvPlans, Closing: InvClosing },
+  sprig: { css: sprigCss, script: plantScript + sprigScript },
+  wrenstitch: { css: wrenstitchCss, Closing: WrenClosing },
+}[app.slug] ?? {};
+const HeroPart = custom.Hero ?? Hero;
+const PlansPart = custom.Plans ?? Plans;
+const TryItPart = custom.TryIt ?? TryIt;
+const WaysPart = custom.Ways ?? (app.ways && Ways);
+const ClosingPart = custom.Closing ?? Closing;
 const schema = {
   '@type': 'MobileApplication',
   name: app.name,
@@ -36,9 +53,9 @@ const schema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
 ---
-<Base title={`${app.name} by AppGeode`} description={app.description} themeColor={app.themeColor} storeId={app.storeId} bodyClass="app-page" bodyStyle={app.theme} share={app.slug} schema={schema} styles={[css, custom?.css ?? '']}>
+<Base title={`${app.name} by AppGeode`} description={app.description} themeColor={app.themeColor} storeId={app.storeId} bodyClass="app-page" bodyStyle={app.theme} share={app.slug} schema={schema} font={custom.font} styles={[css, custom.css ?? '']}>
   <Header app={app} />
-  <main id="main"><Hero app={app} />{app.tryIt.first && <TryIt app={app} />}<StoryPart app={app} />{!app.tryIt.first && <TryIt app={app} />}<WaysPart app={app} /><Plans app={app} /><Faq app={app} /><Closing app={app} /></main>
+  <main id="main"><HeroPart app={app} />{app.tryIt.first && <TryItPart app={app} />}{app.story && <Story app={app} />}{!app.tryIt.first && <TryItPart app={app} />}{WaysPart && <WaysPart app={app} />}<PlansPart app={app} /><Faq app={app} /><ClosingPart app={app} /></main>
   <Footer app={app} />
-  <script is:inline set:html={appScript + (custom?.script ?? '')} />
+  <script is:inline set:html={appScript + (custom.script ?? '')} />
 </Base>

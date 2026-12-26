@@ -1,0 +1,6 @@
+/* the stock health gauge as light, on the InvenTally page and the home page */
+.out{--c:#FF8469}.crit{--c:#FFAE5C}.low{--c:#F2D24F}.ok{--c:#7FD39B}.over{--c:#B0A2FF}.no{--c:#2E2B27}
+.arc{position:absolute;left:50%;bottom:0;width:var(--w);aspect-ratio:1000/510;transform:translateX(-50%)}.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc line{stroke:#2E2B27;stroke-width:12;stroke-linecap:round}.arc .lit{stroke:var(--c)}.arc .no .lit,.arc .glow .no{opacity:0}.arc .glow{filter:blur(16px);opacity:.62}.arc .glow line{stroke:var(--c);stroke-width:22}
+.tubes g{transform-origin:500px 500px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.tubes g.near{transform:scale(1.025);transition-duration:.12s}
+.aura{position:absolute;inset:-14% -16% -8%;background:conic-gradient(from 270deg at 50% 100%,#ff8469,#ffae5c 26deg,#f2d24f 54deg,#7fd39b 84deg 112deg,#b0a2ff 122deg,transparent 140deg);-webkit-mask:radial-gradient(50% 100% at 50% 100%,#0006 30%,#000 66%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:radial-gradient(50% 100% at 50% 100%,#0006 30%,#000 66%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect;filter:blur(50px);opacity:.34}

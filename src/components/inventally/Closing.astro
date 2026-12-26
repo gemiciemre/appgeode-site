@@ -1,0 +1,8 @@
+---
+import type { App } from '../../data/types';
+import GetButton from '../GetButton.astro';
+import Gauge from './Gauge.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+---
+<section class="full inv"><h2 set:html={app.closing.heading} /><div class="stand"><Gauge><p class="hp"><span>Stock health</span><span class="big">100</span></p></Gauge></div><GetButton app={app} /><p class="ft">{app.closing.note}</p></section>

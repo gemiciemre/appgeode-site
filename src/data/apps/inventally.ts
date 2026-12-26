@@ -7,34 +7,32 @@ export default {
   icon: "icon-inv",
   storeId: "6753646847",
   description: "InvenTally keeps count of your stock. Scan a barcode, change the number, and hear about it before you run out.",
-  themeColor: "#2B4FDB",
+  themeColor: "#121110",
   logo: "dark",
   theme: {
-    "--hs": "#2B4FDB",
-    "--hb": "radial-gradient(70vw 60vw at 78% 34%,#3F62EA,#2F55E4 52%,#2546CC 100%)",
-    "--hf": "#FFFFFF",
-    "--hm": "#F2F4FF",
-    "--ab": "#EFEDE8",
-    "--ag": "#FFFFFF",
-    "--af": "#151515",
-    "--am": "#5C5953",
-    "--bb": "#FFFFFF",
+    "--hs": "#121110",
+    "--hb": "#121110",
+    "--hf": "#F3F1EC",
+    "--hm": "#CFCABF",
+    "--ab": "#121110",
+    "--ag": "#1C1B19",
+    "--af": "#F3F1EC",
+    "--am": "#CFCABF",
+    "--bb": "#F2F0EB",
     "--bf": "#151515",
     "--bm": "#5C5953",
-    "--bc": "#EFEDE8",
-    "--cs": "#2546CC",
-    "--cb": "radial-gradient(60vw 32vw at 50% 62%,#3B5FE8,#2F55E4 50%,#2546CC 100%)",
-    "--cf": "#FFFFFF",
-    "--cm": "#F2F4FF",
-    "--k": "#FFFFFF",
-    "--kf": "#1F3FBF",
+    "--bc": "#FFFFFF",
+    "--cs": "#121110",
+    "--cb": "#121110",
+    "--cf": "#F3F1EC",
+    "--cm": "#CFCABF",
+    "--k": "#F3F1EC",
+    "--kf": "#151515",
     "--bk": "#151515",
     "--bkf": "#FFFFFF",
-    "--pb": "linear-gradient(#3A3631,#1C1B19 45%,#121110)",
-    "--pf": "#F3F1EC",
-    "--hl": "#2F55E4",
+    "--hl": "#8DA2FF",
     "--br": "99px",
-    "--sh": "#4a3f2a3d"
+    "--sh": "#00000080"
   },
   devices: [
     "iPhone"
@@ -44,21 +42,21 @@ export default {
     heading: "Know what <b>you have.</b>",
     lead: "Scan it, count it, and hear about it before it runs out. For homes and small businesses.",
     requirement: "Free for up to 50 products. For iPhone with iOS 18 or later.",
-    image: "inv-hero",
-    alt: "A storage shelf with boxes, paper cups, coffee, tea and clothes",
+    image: "inv-light",
+    alt: "The InvenTally home screen under an arc of lights: stock health is 68 out of 100",
     fireflies: false
   },
   tryIt: {
     kind: "quiz",
     first: true,
     heading: "How many cups <b>are on this shelf?</b>",
-    prompt: "Take a guess. No counting.",
-    image: "inv-1",
-    alt: "Four stacks of blue paper cups on a wooden shelf",
+    prompt: "Each light is one cup. Take a guess, no counting.",
+    image: "inv-s-scan",
+    alt: "Scanning a barcode in InvenTally",
     after: "",
     right: "39. Good eye.",
     wrong: "It is 39.",
-    then: "One stack is a cup short. Now imagine the whole stockroom.",
+    then: "One light is out. Now scan the shelf once, and never count it again.",
     options: [
       "29",
       "39",
@@ -92,8 +90,8 @@ export default {
     }
   ],
   closing: {
-    heading: "What is running <b>low today?</b>",
-    image: "inv-row",
+    heading: "Know what <b>you have.</b>",
+    image: "inv-light",
     note: "Free for up to 50 products."
   },
   support: {
@@ -105,18 +103,19 @@ export default {
   trademark: "",
   home: {
     text: "Scan a barcode, update the count, and hear about it before you run out. For homes and small businesses.",
-    big: {
-      image: "inv-a",
-      alt: "Stock health at 68 out of 100, with two products out of stock"
+    screen: {
+      image: "inv-s-home",
+      alt: "The InvenTally home screen: stock health at 68 out of 100, with two products out of stock"
     },
-    small: {
-      image: "inv-b",
-      alt: "Scanning a barcode with the camera"
-    }
+    background: "radial-gradient(70% 90% at 68% 100%,#26231f,#151413 78%)",
+    color: "#F3F1EC",
+    muted: "#CFCABF",
+    button: "#F3F1EC",
+    buttonText: "#151515"
   },
   card: {
-    image: "inv-hero",
-    background: "radial-gradient(circle at 60% 30%,#5374F6,#2F55E4 50%,#2546CC)",
+    image: "inv-light",
+    background: "#121110",
     color: "#F6F4EF",
     text: "For anyone who has to know what is on the shelf."
   }

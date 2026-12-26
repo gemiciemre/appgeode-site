@@ -1,8 +1,9 @@
 ---
 import type { App } from '../../data/types';
 import Img from '../Img.astro';
+import first from '../../scripts/first.js?raw';
 interface Props { app: App }
 const { app } = Astro.props;
 const story = app.story!;
 ---
-<section class={`story sa ${app.key}`} style={`--n:${story.steps.length}`}><div class="in"><h2>{story.heading}</h2><ol>{story.steps.map((s) => <li><div class="txt"><h3>{s.heading}</h3><p>{s.text}</p></div><Img class="plant" name={s.image} /><Img class="crop" name={s.crop} alt={s.cropAlt} /></li>)}</ol><div class="dots" aria-hidden="true">{story.steps.map(() => <i></i>)}</div></div></section>
+<section class={`story sa ${app.key}`} style={`--n:${story.steps.length}`}><div class="in"><h2>{story.heading}</h2><ol>{story.steps.map((s) => <li><div class="txt"><h3>{s.heading}</h3><p>{s.text}</p></div><Img class="plant" name={s.image} /><Img class="crop" name={s.crop} alt={s.cropAlt} /></li>)}</ol><div class="dots" aria-hidden="true">{story.steps.map(() => <i></i>)}</div></div></section><script is:inline set:html={first} />

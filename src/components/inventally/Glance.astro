@@ -1,0 +1,9 @@
+---
+import Img from '../Img.astro';
+const groups = [
+  { key: 'out', name: 'Out of stock', rows: [['Paper Cup 8oz', 0, 30], ['Moisturizing Cream', 0, 8]] },
+  { key: 'crit', name: 'Critical', rows: [['Denim Jacket L', 1, 5], ['Arabica Coffee 1kg', 1, 3], ['Sweater S', 2, 4]] },
+  { key: 'low', name: 'Low', rows: [['USB-C Cable 1m', 3, 10], ['Ceramic Pot', 4, 4], ['Tea 500g', 5, 8], ['Milk 1L', 6, 12]] },
+] as const;
+---
+<section class="glance inv"><div class="t"><h2>The whole stock, <b>at a glance.</b></h2><p class="sum"><span class="big">191</span><span>units in 18 products</span></p><p class="by">See what moves and what sits. <em>Analytics is part of Pro.</em></p></div><div class="ph"><Img name="inv-s-stats" alt="Analytics in InvenTally: 191 units, and how they are spread over 18 products" /></div></section><section class="run inv"><h2>What is running <b>low today?</b></h2><div class="cols">{groups.map((g, i) => <div class={g.key} style={`--i:${i}`}><i class="tube" aria-hidden="true"></i><h3><span class="big">{g.rows.length}</span> {g.name}</h3><ul>{g.rows.map(([name, stock, min]) => <li><span>{name}</span><span>{stock} / {min}</span></li>)}</ul></div>)}</div><p class="ft">Every product keeps its own minimum.</p></section>

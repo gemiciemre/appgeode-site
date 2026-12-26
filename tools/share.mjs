@@ -19,12 +19,12 @@ h1{letter-spacing:-.045em;line-height:1.02;text-wrap:balance}h1 b{font-weight:50
 const studio = page('color:#12172A;background:#E3D6C1', `
 .bg{position:absolute;height:760px;left:50%;top:-40px;transform:translateX(-36%)}
 .t{position:absolute;left:56px;bottom:50px}h1{font-size:76px;max-width:6.2em}.l{position:absolute;left:56px;top:48px;height:46px}`,
-`<img class="bg" src="${pub}/img/day-2540.webp"><img class="l" src="${pub}/img/logo-light.svg"><div class="t"><h1>A one-person app studio.</h1></div>`);
+`<img class="bg" src="${pub}/img/day-2540.webp"><img class="l" src="${pub}/img/logo-light.svg"><div class="t"><h1>Apps worth opening.</h1></div>`);
 
 const place = {
-  inventally: 'height:606px;right:14px;top:50%;transform:translateY(-50%)',
+  inventally: 'width:900px;right:-150px;bottom:-6px',
   sprig: 'width:800px;right:-110px;top:50%;transform:translateY(-50%)',
-  wrenstitch: 'width:690px;right:-40px;top:50%;transform:translateY(-50%)',
+  wrenstitch: 'inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%',
 };
 const appPage = (a) => page(Object.entries(a.theme).map(([k, v]) => `${k}:${v}`).join(';') + ';color:var(--hf);background:var(--hs)', `
 .w{position:absolute;inset:0;background:var(--hb)}.i{position:absolute;${place[a.slug] ?? 'width:680px;right:-20px;top:50%;transform:translateY(-50%)'}}

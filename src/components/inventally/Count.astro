@@ -1,0 +1,11 @@
+---
+import type { App } from '../../data/types';
+import Img from '../Img.astro';
+import GetButton from '../GetButton.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+const t = app.tryIt;
+const options = t.kind === 'quiz' ? t.options : [];
+const answer = t.kind === 'quiz' ? t.answer : -1;
+---
+<section class="test scan inv" data-kind="quiz" data-step="idle" data-i="0" data-k="ok"><div class="top"><div class="q"><h2 set:html={t.heading} /><p class="ask">{t.prompt}</p><div class="opts" role="group" aria-label="Answers">{options.map((o, i) => <button type="button" data-o={i === answer ? '1' : '0'}>{o}</button>)}</div><div class="res" role="status" data-right={t.right} data-wrong={t.wrong}><p class="ans"></p><p>{t.then}</p></div></div><div class="say" aria-live="polite"></div></div><div class="lamps" role="img" aria-label="Four rows of ten lights, one for every paper cup. They go out as you take cups.">{Array.from({ length: 40 }, (_, i) => <i class={i < 39 ? 'on' : ''}></i>)}</div><div class="cam"><div class="scr"><div class="view"><Img name={t.image} alt={t.alt} /><span class="fr" aria-hidden="true"></span><span class="laser" aria-hidden="true"></span><button type="button" class="go2">Tap to Scan</button></div><div class="sheet" role="group" aria-label="Paper Cup 8oz"><div class="nm"><div><strong>Paper Cup 8oz</strong><span>Warehouse A · Shelf 3</span></div><em class="pill ok">Normal</em></div><div class="num"><button type="button" class="less" aria-label="Take 10 cups">−10</button><div><output class="n">39</output><span>minimum 30</span></div><button type="button" class="more" aria-label="Put 10 cups back" disabled>+10</button></div></div><div class="alert" role="status"><img src="/img/icon-inv.webp" width="44" height="44" alt="" /><div><strong></strong><span></span></div></div></div></div><div class="fin2"><GetButton app={app} /></div></section>

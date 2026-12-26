@@ -43,6 +43,8 @@ export default {
     lead: "Save a line. Sprig asks you about it just before you would forget.",
     requirement: "Free to start. For iPhone with iOS 26 or later.",
     image: "spr-a",
+    sizes: "(max-width:1200px) 64vw, min(72vw,1400px)",
+    width: 2760,
     alt: "A garden in Sprig where every plant is a saved note",
     fireflies: true
   },
@@ -161,14 +163,22 @@ export default {
   trademark: "",
   home: {
     text: "Turns the notes you save into short questions, and asks them again just before you would forget.",
-    big: {
+    art: {
       image: "spr-a",
-      alt: "A small garden where every plant is a note you saved"
+      width: 2760,
+      sizes: "(max-width:1200px) 64vw, min(66vw,1300px)",
+      alt: "A small garden where every plant is a note you saved",
+      fireflies: true
     },
-    small: {
-      image: "spr-b",
-      alt: "A review question with its answer revealed"
-    }
+    screen: {
+      image: "spr-s-review",
+      alt: "A review question in Sprig with its answer revealed"
+    },
+    background: "radial-gradient(62% 80% at 62% 52%,#2c5636,#18291d 58%,#0F1411)",
+    color: "#EDE8DC",
+    muted: "#B9C3BB",
+    button: "#A8D672",
+    buttonText: "#0F1411"
   },
   card: {
     image: "spr-bloom",

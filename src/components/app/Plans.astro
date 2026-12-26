@@ -1,7 +1,9 @@
 ---
 import type { App } from '../../data/types';
+import Img from '../Img.astro';
 import GetButton from '../GetButton.astro';
 interface Props { app: App }
 const { app } = Astro.props;
+const art = app.planArt;
 ---
-<section class={`plan sb ${app.key}`}><div class="pc"><h2>Free</h2><ul>{app.free.map((x) => <li>{x}</li>)}</ul><GetButton app={app} /></div><div class="pc pro"><h2>Pro</h2><ul>{app.pro.map((x) => <li>{x}</li>)}</ul><p>{app.trial} The App Store shows the price in your currency.</p></div></section>
+<section class={`plan sb ${app.key}`}><div class="pc"><h2>Free</h2><ul>{app.free.map((x) => <li>{x}</li>)}</ul><GetButton app={app} />{art?.free && <Img class="art" name={art.free} />}</div><div class="pc pro"><h2>Pro</h2><ul>{app.pro.map((x) => <li>{x}</li>)}</ul><p>{app.trial} The App Store shows the price in your currency.</p>{art && <Img class="art" name={art.pro} />}</div></section>

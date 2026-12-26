@@ -1,0 +1,4 @@
+---
+import { ticks } from '../../lib/gauge';
+---
+<div class="arc" aria-hidden="true"><i class="aura"></i><svg class="glow" viewBox="0 0 1000 510">{ticks.map((t) => <line class={t.key} {...t.at} />)}</svg><svg class="tubes" viewBox="0 0 1000 510">{ticks.map((t) => <g class={t.key} style={`--i:${t.i}`}><line {...t.at} /><line class="lit" {...t.at} /></g>)}</svg><slot /></div>

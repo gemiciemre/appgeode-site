@@ -1,8 +1,12 @@
 ---
 import type { App } from '../data/types';
 import Img from './Img.astro';
+import { avifSet, avifPhone } from '../lib/image';
 import GetButton from './GetButton.astro';
+import Gauge from './inventally/Gauge.astro';
 interface Props { app: App }
 const { app } = Astro.props;
+const { art, screen, text, ...look } = app.home;
+const flies = [[34, 26, 1], [47, 12, 4], [58, 8, 7], [70, 14, 2.5], [40, 66, 6], [76, 30, 3.4]];
 ---
-<article class={`app ${app.key}`} id={app.slug}><div class="meta"><img class="icon" src={`/img/${app.icon}.webp`} alt="" width="84" height="84" /><h3>{app.name}</h3><p>{app.home.text}</p><div class="go"><GetButton app={app} /><a class="link" href={`/${app.slug}/`}>About {app.name}</a></div></div><div class="stage"><Img class="one" name={app.home.big.image} alt={app.home.big.alt} /><Img class="two" name={app.home.small.image} alt={app.home.small.alt} data-p /></div></article>
+<article class={`app ${app.key}`} id={app.slug} style={`--pbg:${look.background};--pc:${look.color};--pm:${look.muted};--pk:${look.button};--pkf:${look.buttonText}`}><div class="meta"><img class="icon" src={`/img/${app.icon}.webp`} alt="" width="84" height="84" /><h3>{app.name}</h3><p>{text}</p><div class="go"><GetButton app={app} /><a class="link" href={`/${app.slug}/`}>About {app.name}</a></div></div><div class="world">{art ? <picture>{!art.wide && <source type="image/avif" media="(max-width:860px)" srcset={avifPhone(art.image)} sizes="100vw" />}<source type="image/avif" srcset={avifSet(art.image, art.width)} sizes={art.sizes} />{!art.wide && <source media="(max-width:860px)" srcset={`/img/${art.image}-900.webp`} />}<Img name={art.image} alt={art.alt} /></picture> : <Gauge />}{art?.fireflies && flies.map(([x, y, d]) => <i class="fly" style={`left:${x}%;top:${y}%;animation-delay:-${d}s`}></i>)}<div class="ph" data-p={app.key === 'wre' ? undefined : ''}><Img name={screen.image} alt={screen.alt} /></div></div></article>

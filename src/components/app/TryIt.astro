@@ -5,11 +5,11 @@ import GetButton from '../GetButton.astro';
 interface Props { app: App }
 const { app } = Astro.props;
 const t = app.tryIt;
-const [W, H] = [18, 14];
+const [W, H] = t.kind === 'stitch' ? t.grid : [1, 1];
 const pc = (n: number) => (n * 100).toFixed(3);
 ---
 <section class={`test sa ${app.key}`} data-kind={t.kind}><div class="q"><h2 set:html={t.heading} /><p class="ask">{t.prompt}</p>{t.kind === 'quiz'
   ? <div class="opts" role="group" aria-label="Answers">{t.options.map((o, i) => <button type="button" data-o={i === t.answer ? '1' : '0'}>{o}</button>)}</div>
   : <div class="opts"><span class="cnt"><b>0</b> of {t.cells.length} stitches</span><button type="button" data-all>Stitch them for me</button></div>}<div class="res" role="status" data-right={t.right} data-wrong={t.wrong}><p class="ans"></p><p>{t.then}</p><GetButton app={app} /></div></div>{t.kind === 'quiz'
   ? <div class="vis"><Img class="one" name={t.image} alt={t.alt} />{t.after && <Img class="two" name={t.after} />}</div>
-  : <div class="vis fabric" style={`--full:url(/img/${t.after}.webp)`}><Img class="one" name={t.image} alt={t.alt} />{t.cells.map(([x, y]) => <i style={`left:${pc(x / W)}%;top:${pc(y / H)}%;background-position:${pc(x / (W - 1))}% ${pc(y / (H - 1))}%`}></i>)}</div>}</section>
+  : <div class="vis fabric" data-cols={W} style={`--big:url(/img/${t.after}.webp);--small:url(/img/${t.after}-900.webp);--cw:${100 / W}%;--ch:${100 / H}%;--fs:${W * 100}% ${H * 100}%;aspect-ratio:${W}/${H}`}><picture><source media="(max-width:600px)" srcset={`/img/${t.image}-900.webp`} /><Img class="one" name={t.image} alt={t.alt} /></picture>{t.cells.map(([x, y]) => <i style={`left:${pc(x / W)}%;top:${pc(y / H)}%;background-position:${pc(x / (W - 1))}% ${pc(y / (H - 1))}%`}></i>)}</div>}</section>

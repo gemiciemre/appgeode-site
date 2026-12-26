@@ -2,4 +2,4 @@
 interface Props { name: 'day' | 'night'; alt?: string; priority?: boolean }
 const { name, alt = '', priority } = Astro.props;
 ---
-<picture><source media="(max-aspect-ratio:4/5)" srcset={`/img/${name}-m-800.webp 800w,/img/${name}-m-1040.webp 1040w`} sizes="100vw" /><img src={`/img/${name}-1720.webp`} srcset={`/img/${name}-1720.webp 1720w,/img/${name}-2540.webp 2540w`} sizes="max(100vw,215vh)" width="2540" height="1181" alt={alt} fetchpriority={priority ? 'high' : undefined} /></picture>
+<picture><source media="(max-aspect-ratio:4/5)" srcset={[800, 1040, 1508].map((w) => `/img/${name}-m-${w}.webp ${w}w`).join()} sizes="max(100vw,50vh)" /><img src={`/img/${name}-2540.webp`} srcset={[1720, 2540, 3840, 5120].map((w) => `/img/${name}-${w}.webp ${w}w`).join()} sizes="max(100vw,215vh)" width="2540" height="1181" alt={alt} fetchpriority={priority ? 'high' : undefined} /></picture>

@@ -1,0 +1,15 @@
+/* the plant that grows (scripts/plant.js, scripts/sprig.js) */
+.hero.spr::after{content:'';position:absolute;inset:auto 0 0;height:22vh;background:linear-gradient(#0F141100,#0F1411);pointer-events:none}
+.grow{display:none}.live .growing .grow{display:block;position:absolute;aspect-ratio:1;width:min(var(--gw),760px,78vh);left:calc(var(--gc) - min(var(--gw),760px,78vh)/2);top:calc(75px + 50vh - min(var(--gw),760px,78vh)/2);--gw:calc((100vw - 2*var(--pad) - 56px)*.4194);--gc:calc(var(--pad) + 28px + (100vw - 2*var(--pad) - 56px)*.4839)}
+.grow canvas,.vis canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .4s}.grown .grow canvas,.vis.grown canvas{opacity:1}
+.grow::before,.vis.grown::before{content:'';position:absolute;left:16%;right:16%;top:86%;height:15%;border-radius:50%;background:radial-gradient(closest-side,#000000a6,#0000)}
+.grow canvas,.vis.grown canvas{position:relative}
+.live .growing li>.plant{display:none}.live .growing li>.crop{grid-column:3}.live .growing li>*,.live .growing li,.live .story.growing li.act .crop{transition:none}.live .growing li>*{will-change:opacity,transform}
+.growing .dots i{position:relative;overflow:hidden;background:color-mix(in srgb,var(--af) 18%,transparent)}.growing .dots i::after{content:'';position:absolute;inset:0;background:var(--hl);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.live .spr .in{background:radial-gradient(44vw 38vh at 48% 58%,var(--ag),transparent 78%)}
+.live .vis.growing{aspect-ratio:1}.live .vis.growing img{display:none}.vis.growing canvas{position:absolute;inset:0}
+.drop{position:absolute;left:calc(30% + 18%*var(--i));top:42%;width:3.2%;aspect-ratio:.72;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#9fd0ee;opacity:0}.won .drop{animation:drop .9s cubic-bezier(.2,.6,.3,1) calc(.12s*var(--i))}@keyframes drop{0%{transform:translateY(60%);opacity:0}25%{opacity:.95}100%{transform:translateY(-900%);opacity:0}}
+.close.spr>img{margin-bottom:-1%}
+@media(max-width:860px){.live .growing li>.crop{grid-column:1;grid-row:3}.live .growing li>.txt{grid-row:2}.live .growing li{grid-template-rows:minmax(0,1fr) 132px 26svh!important}.live .growing .grow{width:auto;height:min(330px,calc(100svh - 362px - 26svh));left:50%;transform:translateX(-50%);top:auto;bottom:calc(218px + 26svh)}.live .spr .in{background:radial-gradient(110vw 34vh at 50% 34%,var(--ag),transparent 76%)}.hero.spr::after{height:14vh}}
+@media(max-height:620px) and (max-width:860px){.live .growing .grow{height:min(330px,calc(100svh - 320px));bottom:204px}.live .growing li{grid-template-rows:minmax(0,1fr) 132px!important}}
+@media(max-width:860px) and (max-height:500px){.live .growing .grow{height:calc(100svh - 84px);left:auto;right:var(--pad);transform:none;bottom:16px}.live .spr .in{background:radial-gradient(44vw 60vh at 74% 58%,var(--ag),transparent 78%)}}

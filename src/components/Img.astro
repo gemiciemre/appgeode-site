@@ -1,6 +1,7 @@
 ---
-import { size } from '../lib/image';
-interface Props { name: string; alt?: string; class?: string; lazy?: boolean; [attr: string]: unknown }
-const { name, alt = '', lazy = true, ...rest } = Astro.props;
+import { phoneCopy, size } from '../lib/image';
+interface Props { name: string; alt?: string; class?: string; lazy?: boolean; /** Share of the screen width it takes on phones. */ phone?: string; [attr: string]: unknown }
+const { name, alt = '', lazy = true, phone = '90vw', ...rest } = Astro.props;
+const srcset = phoneCopy(name);
 ---
-<img src={`/img/${name}.webp`} {...size(name)} alt={alt} loading={lazy ? 'lazy' : undefined} decoding={lazy ? 'async' : undefined} {...rest} />
+<img src={`/img/${name}.webp`} srcset={srcset} sizes={srcset && `(max-width:600px) ${phone}, 860px`} {...size(name)} alt={alt} loading={lazy ? 'lazy' : undefined} decoding={lazy ? 'async' : undefined} {...rest} />

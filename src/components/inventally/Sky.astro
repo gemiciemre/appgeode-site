@@ -1,0 +1,10 @@
+---
+import type { App } from '../../data/types';
+import { storeUrl } from '../../data/apps';
+import Img from '../Img.astro';
+import Gauge from './Gauge.astro';
+interface Props { app: App }
+const { app } = Astro.props;
+const { hero } = app;
+---
+<section class="sky inv"><p class="name"><img src={`/img/${app.icon}.webp`} width="60" height="60" alt="" /><Fragment set:html={hero.title} /></p><h1 set:html={hero.heading} /><p class="lead">{hero.lead}</p><div class="get"><a class="badge" href={storeUrl(app)}><img src="/img/badge-black.svg" width="162" height="54" alt={`Download ${app.name} on the App Store`} /></a><div class="qr"><img src={`/img/qr-${app.slug}.svg`} width="92" height="92" alt="QR code for the App Store page" /><span>Scan with<br />your iPhone</span></div></div><p class="need">{hero.requirement}</p><div class="stand"><Gauge /><div class="ph"><Img name="inv-s-home" alt={hero.alt} lazy={false} fetchpriority="high" /></div></div></section>

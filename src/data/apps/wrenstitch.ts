@@ -7,13 +7,13 @@ export default {
   icon: "icon-wren",
   storeId: "6843690488",
   description: "Wrenstitch makes cross-stitch patterns on iPhone and iPad. Draw one, or start from a photo, then stitch it color by color.",
-  themeColor: "#E9E5DC",
+  themeColor: "#D9CFBF",
   logo: "light",
   theme: {
-    "--hs": "#E9E5DC",
-    "--hb": "radial-gradient(60vw 52vw at 70% 46%,#F6F3EC,#E9E5DC 60%,#E0DBD0 100%)",
+    "--hs": "#D9CFBF",
+    "--hb": "#D9CFBF",
     "--hf": "#161616",
-    "--hm": "#55524C",
+    "--hm": "#2F2B24",
     "--ab": "#E9E5DC",
     "--ag": "#F8F6F0",
     "--af": "#161616",
@@ -21,13 +21,13 @@ export default {
     "--bb": "#FBFAF8",
     "--bf": "#161616",
     "--bm": "#5C5953",
-    "--bc": "#EFEDE8",
-    "--cb": "#161616",
-    "--cs": "#161616",
-    "--ck": "#F2F0EB",
-    "--ckf": "#161616",
-    "--cf": "#F2F0EB",
-    "--cm": "#B9B5AD",
+    "--bc": "#EFE8DB",
+    "--cb": "#AE1C38",
+    "--cs": "#7E1229",
+    "--ck": "#FFF6EC",
+    "--ckf": "#8E1530",
+    "--cf": "#FFF6EC",
+    "--cm": "#F8DAD6",
     "--k": "#161616",
     "--kf": "#F2F0EB",
     "--bk": "#161616",
@@ -45,8 +45,10 @@ export default {
     heading: "Make your own <span style=\"white-space:nowrap\">cross-stitch</span> patterns.",
     lead: "From a drawing, a photo or a few pixels. Then follow it, stitch by stitch.",
     requirement: "Free up to 100 × 100. For iPhone and iPad, iOS and iPadOS 18 or later.",
-    image: "wre-hero",
-    alt: "A wren on a branch, cross-stitched in a wooden hoop, with skeins of thread around it",
+    image: "wre-table",
+    sizes: "max(100vw,160vh)",
+    width: 4200,
+    alt: "A wren on a branch, cross-stitched in a wooden hoop, on sunlit linen with skeins of thread around it",
     fireflies: false
   },
   story: {
@@ -56,22 +58,22 @@ export default {
         image: "wre-1",
         heading: "It starts as a drawing.",
         text: "Or as a photo of your cat.",
-        crop: "wre-s1",
-        cropAlt: "Three levels of detail for a photo of a cat"
+        crop: "wre-p1",
+        cropAlt: "The wren in the editor, drawn on a grid of 67 by 64 squares"
       },
       {
         image: "wre-4",
         heading: "Then, one color at a time.",
         text: "Its stitches stand out. The rest can wait.",
-        crop: "wre-s4",
-        cropAlt: "Thread 3853 done, with a button for the next color"
+        crop: "wre-p2",
+        cropAlt: "The same wren in stitch mode, 84 percent stitched, with the next color ready"
       },
       {
         image: "wre-5",
         heading: "Until it is finished.",
         text: "And it moves to a shelf of its own.",
-        crop: "wre-s5",
-        cropAlt: "Two finished pieces, one in a hoop and one in a frame"
+        crop: "wre-p3",
+        cropAlt: "The shelf of finished pieces, with the wren waiting for its finish"
       }
     ]
   },
@@ -80,73 +82,39 @@ export default {
     first: false,
     heading: "This branch is missing its berries.",
     prompt: "Drag over the red marks to stitch them.",
-    image: "wre-t0",
-    alt: "A close-up of a cross-stitched branch with a leaf and an empty space",
-    after: "wre-t1",
+    image: "wre-d0",
+    alt: "A close-up of a cross-stitched branch with leaves and two empty spaces between them",
+    after: "wre-d1",
     right: "There. Berries.",
     wrong: "",
-    then: "You just did 36 stitches. What will the next ones become?",
+    then: "You just did 42 stitches. What will the next ones become?",
+    grid: [32, 18],
     cells: [
-      [5, 6],
-      [6, 6],
-      [4, 7],
-      [5, 7],
-      [6, 7],
-      [7, 7],
-      [4, 8],
-      [5, 8],
-      [6, 8],
-      [7, 8],
-      [9, 8],
-      [10, 8],
-      [5, 9],
-      [6, 9],
-      [8, 9],
-      [9, 9],
-      [10, 9],
-      [11, 9],
-      [5, 10],
-      [6, 10],
-      [8, 10],
-      [9, 10],
-      [10, 10],
-      [11, 10],
-      [4, 11],
-      [5, 11],
-      [6, 11],
-      [7, 11],
-      [9, 11],
-      [10, 11],
-      [4, 12],
-      [5, 12],
-      [6, 12],
-      [7, 12],
-      [5, 13],
-      [6, 13]
+      [25, 5], [26, 5], [27, 5], [24, 6], [25, 6], [26, 6], [27, 6], [28, 6],
+      [24, 7], [25, 7], [26, 7], [27, 7], [28, 7], [24, 8], [25, 8], [26, 8],
+      [27, 8], [28, 8], [25, 9], [26, 9], [27, 9], [13, 11], [14, 11], [15, 11],
+      [12, 12], [13, 12], [14, 12], [15, 12], [16, 12], [12, 13], [13, 13], [14, 13],
+      [15, 13], [16, 13], [12, 14], [13, 14], [14, 14], [15, 14], [16, 14], [13, 15],
+      [14, 15], [15, 15]
     ]
   },
   ways: {
     heading: "Start with whatever you have.",
     items: [
       {
-        image: "wre-g1",
+        image: "wre-b-blank",
         label: "An idea",
-        alt: "A blue tit drawn on the grid"
+        alt: "An empty hoop, a needle and eight colors of thread"
       },
       {
-        image: "wre-g2",
+        image: "wre-b-photo",
         label: "A photo",
-        alt: "A photo of a cat turned into stitches"
+        alt: "A photo of a sleeping cat next to the same cat in cross-stitch"
       },
       {
-        image: "wre-g3",
+        image: "wre-b-pixel",
         label: "Pixel art",
-        alt: "A pixel-art mushroom turned into stitches"
-      },
-      {
-        image: "wre-g4",
-        label: "A thread box",
-        alt: "The thread list of a pattern"
+        alt: "A mushroom colored on grid paper next to the same mushroom in cross-stitch"
       }
     ]
   },
@@ -161,6 +129,7 @@ export default {
     "Yearly, or pay once and keep it"
   ],
   trial: "The yearly plan starts with 14 days free.",
+  planArt: { pro: "wre-pro" },
   faq: [
     {
       q: "What happens to my patterns if Pro ends?",
@@ -177,7 +146,7 @@ export default {
   ],
   closing: {
     heading: "What will you stitch first?",
-    image: "wre-row",
+    image: "wre-first",
     note: "Free up to 100 × 100. No account."
   },
   support: {
@@ -189,14 +158,22 @@ export default {
   trademark: "DMC is a trademark of its owner. Wrenstitch is not affiliated with or endorsed by DMC.",
   home: {
     text: "Draw a cross-stitch pattern, or start from a photo or pixel art, and print it as a chart.",
-    big: {
-      image: "wre-a",
-      alt: "A sleeping ginger cat, half stitched"
+    art: {
+      image: "wre-table",
+      width: 4200,
+      sizes: "(max-width:860px) 180vw, max(112vw,150vh)",
+      alt: "The same wren, cross-stitched in a wooden hoop on sunlit linen",
+      wide: true
     },
-    small: {
-      image: "wre-b",
-      alt: "Pixel art of a mushroom turned into stitches"
-    }
+    screen: {
+      image: "wre-p1",
+      alt: "A wren drawn on a grid of squares in the Wrenstitch editor"
+    },
+    background: "#D9CFBF",
+    color: "#161616",
+    muted: "#231F19",
+    button: "#161616",
+    buttonText: "#F2F0EB"
   },
   card: {
     image: "wre-5",

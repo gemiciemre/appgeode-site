@@ -1,9 +1,0 @@
----
-import type { App } from '../../data/types';
-import Img from '../Img.astro';
-import GetButton from '../GetButton.astro';
-interface Props { app: App }
-const { app } = Astro.props;
-const shelves = ['inv-1', 'inv-c29', 'inv-c19', 'inv-c9', 'inv-3'];
----
-<section class="scan sa inv" data-step="idle" data-i="0"><div class="q"><h2>Then <b>stop counting.</b></h2><div class="say" aria-live="polite"><h3>Scan it once.</h3><p>After that, the shelf is on your iPhone.</p></div><div class="fin2"><GetButton app={app} /></div></div><div class="shelf" role="img" aria-label="The shelf of paper cups. It empties as you take cups.">{shelves.map((name, i) => <Img class={i ? '' : 'on'} name={name} />)}</div><div class="cam"><div class="view"><p class="pr">Bring the barcode or QR code into the frame</p><div class="room" aria-hidden="true"><span class="parcel"></span><span class="lab"><i></i>8 690000 000010</span><span class="fr"><i></i><i></i><i></i><i></i></span><span class="laser"></span></div><button type="button" class="go2">Tap to scan</button></div><div class="sheet" role="group" aria-label="Paper Cup 8oz"><div class="nm"><div><strong>Paper Cup 8oz</strong><span>Warehouse A · Shelf 3</span></div><em class="pill" data-s="ok">Normal</em></div><div class="num"><button type="button" class="less" aria-label="Take 10 cups">−10</button><div><output class="n">39</output><span>minimum 30</span></div><button type="button" class="more" aria-label="Put 10 cups back" disabled>+10</button></div></div><div class="alert" role="status"><img src="/img/icon-inv.webp" width="44" height="44" alt="" /><div><strong></strong><span></span></div></div></div></section>

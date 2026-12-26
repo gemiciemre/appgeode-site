@@ -4,9 +4,9 @@ import Img from '../components/Img.astro';
 import { apps } from '../data/apps';
 import { studio } from '../data/studio';
 ---
-<Page title="About AppGeode" description="AppGeode is the app studio of Emre Gemici, one person who designs, builds and supports every app." dark>
-  <section class="dark"><picture><source media="(max-width:860px)" srcset="/img/night-m-1040.webp" /><img class="bg" src="/img/night-2540.webp" width="2540" height="1181" alt="The AppGeode symbol, lit from inside" /></picture><div class="t"><h1>AppGeode is one person.</h1><p>I’m Emre Gemici. I design the apps, write the code and answer the email.</p></div></section>
-  <section class="two"><h2>I build what I keep thinking about.</h2><div><p>I do not stick to one field. An idea comes up, stays with me, and at some point I try to make it real.</p><p>That is how a stock counter, a garden for your notes and a cross-stitch editor ended up side by side.</p></div></section>
+<Page title="About AppGeode" description="AppGeode is the independent app studio of Emre Gemici, who designs, builds and supports every app." dark>
+  <section class="dark"><picture><source media="(max-width:860px)" srcset="/img/night-m-1040.webp 1040w,/img/night-m-1508.webp 1508w" sizes="100vw" /><img class="bg" src="/img/night-2540.webp" srcset="/img/night-1720.webp 1720w,/img/night-2540.webp 2540w,/img/night-3840.webp 3840w,/img/night-5120.webp 5120w" sizes="max(100vw,215vh)" width="2540" height="1181" alt="The AppGeode symbol, lit from inside" /></picture><div class="t"><h1>Ideas look plain until you open them.</h1><p>I’m Emre Gemici. AppGeode is the independent app studio where I open mine.</p></div></section>
+  <section class="two"><h2>I build what I keep thinking about.</h2><div><p>I follow the idea, not the category. When one stays with me long enough, I try to make it real.</p><p>That is how a stock counter, a garden for your notes and a cross-stitch editor ended up side by side.</p></div></section>
   <section class="trio" aria-label="Apps">{apps.map(({ slug, name, card }) => <a href={`/${slug}/`} style={`background:${card.background};color:${card.color}`}><div class="o"><Img name={card.image} /></div><b>{name}</b><span>{card.text}</span></a>)}</section>
   <section class="two"><h2>Why a geode.</h2><div><p>From the outside, a geode is a plain stone. You have to open it to see the color.</p><p>Write to me about any of the apps, or about anything else. The address below reaches me directly.</p></div></section>
   <a class="mail" href={`mailto:${studio.email}`}>{studio.email}</a>
